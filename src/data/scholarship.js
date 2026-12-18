@@ -149,13 +149,13 @@ export const videoTestimonials = [
  */
 export const faqs = [
   { q: 'Can I join if I know nothing about tech?', a: ['Yes. You can start with no knowledge of tech. That is who this is for. You pick one skill and learn it from the beginning.'] },
-  { q: 'Are classes live or recorded?', a: ['Your tutor teaches you every week, and you can ask questions and get help when you are stuck.', { tbc: 'Confirm whether classes are live, recorded, or both, and where they happen.' }] },
+  { q: 'Are classes live or recorded?', a: ['Both. Classes are held live, and they are also recorded. All classes are virtual, so you learn from wherever you are.'] },
   { q: 'How much time do I need every week?', a: [{ tbc: 'Confirm the weekly time commitment (hours per week).' }] },
-  { q: 'Can I learn with only my phone?', a: [{ tbc: 'Confirm whether a phone is enough for each of the 7 paths, or which paths need a laptop.' }] },
+  { q: 'Can I learn with only my phone?', a: ['You can learn Video Editing with your phone alone.', 'For the other paths, you can follow the classes on your phone, but you will mostly need a laptop to practise. Product Design and Cybersecurity are examples.'] },
   { q: 'Who will teach me?', a: ['A tutor teaches you every week and helps you when you get stuck. You also learn alongside other students in the MoonTechLife community.'] },
-  { q: 'What must I do to get my certificate?', a: ['You get your certificate when you complete the 100 Days Tech Challenge.', { tbc: 'Confirm what counts as completing it (for example attendance, projects, capstone) and the ₦17,500 payment step.' }] },
+  { q: 'What must I do to get my certificate?', a: ['Our Edu portal tracks your progress. Complete about 75% of the classes, tutorials, assignments and tasks and you get your certificate.', 'We need to be sure you are proficient in what you learned before we certify you.'] },
   { q: 'Is ₦17,500 the only payment?', a: ['Yes. The ₦380,000 programme is covered by the scholarship, so you only pay ₦17,500 for your certificate. MTL will not ask you for any registration fee later.'] },
-  { q: 'How will I know if I am selected?', a: ['We contact selected applicants using the details on their application.', { tbc: 'Confirm how and when applicants are told (email, WhatsApp, date).' }] },
-  { q: 'How do I win a laptop or the ₦100,000?', a: ['Laptops are to be won, and ₦100,000 goes to the best student.', { tbc: 'Confirm how winners are chosen and how many laptops.' }] },
+  { q: 'How will I know if I am selected?', a: ['We contact selected applicants by email, using the email address on their application. So make sure you check it carefully.'] },
+  { q: 'How do I win a laptop or the ₦100,000?', a: ['The ₦100,000 prize and laptops go to the best graduating student.', 'Other laptop giveaways are announced in the webinar and in the MoonTechLife community on WhatsApp, so stay close to both.'] },
   { q: 'Will you get me a job or clients?', a: ['We do not promise jobs or clients. What we do is teach you how to show your work, where to find clients and jobs, and what to say when you reach out. Students who do well get internship opportunities.'] },
 ];

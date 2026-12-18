@@ -361,12 +361,12 @@ function webinarIsOpen() {
 
 function setApplicationDisabled(off) {
   const panel = $('application-panel');
-  panel.classList.toggle('opacity-50', off);
+  panel.classList.toggle('opacity-60', off);
+  panel.classList.toggle('blur-[3px]', off);
   panel.classList.toggle('pointer-events-none', off);
   panel.classList.toggle('select-none', off);
   panel.setAttribute('aria-disabled', String(off));
   panel.querySelectorAll('input, textarea, button').forEach((el) => { el.disabled = off; });
-  $('application-paused').classList.toggle('hidden', !off);
 }
 
 function paintSeatTimer() {
@@ -377,6 +377,7 @@ function paintSeatTimer() {
     note.textContent = 'The seat offer has closed.';
     btn.disabled = true; btn.textContent = 'Seat offer closed';
     $('seat-form-wrap').classList.add('hidden');
+    $('webinar-offer').classList.add('hidden');
     setApplicationDisabled(false);
     if (seat.timer) { clearInterval(seat.timer); seat.timer = null; }
     return;
