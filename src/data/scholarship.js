@@ -33,7 +33,7 @@ export const SCHOLARSHIP = {
   // Webinar attendees can secure a seat WITHOUT applying, for a limited window. While it is open the application form is greyed out.
   webinarOffer: {
     enabled: true,
-    endISO: null,                 // REQUIRED: when the seat window closes, e.g. '2026-12-22T23:59:00+01:00'. Timer counts down to this.
+    endISO: '2026-12-22T20:00:00+01:00', // webinar is Sunday 20 Dec at 8pm (Lagos); offer stays open 48 hours after it -> Tuesday 22 Dec, 8pm.
   },
 };
 
@@ -150,7 +150,7 @@ export const videoTestimonials = [
 export const faqs = [
   { q: 'Can I join if I know nothing about tech?', a: ['Yes. You can start with no knowledge of tech. That is who this is for. You pick one skill and learn it from the beginning.'] },
   { q: 'Are classes live or recorded?', a: ['Both. Classes are held live, and they are also recorded. All classes are virtual, so you learn from wherever you are.'] },
-  { q: 'How much time do I need every week?', a: [{ tbc: 'Confirm the weekly time commitment (hours per week).' }] },
+  { q: 'How much time do I need every week?', a: ['Plan to set aside about 6 to 8 hours every week. That covers the classes, your practice, and your assignments and tasks.'] },
   { q: 'Can I learn with only my phone?', a: ['You can learn Video Editing with your phone alone.', 'For the other paths, you can follow the classes on your phone, but you will mostly need a laptop to practise. Product Design and Cybersecurity are examples.'] },
   { q: 'Who will teach me?', a: ['A tutor teaches you every week and helps you when you get stuck. You also learn alongside other students in the MoonTechLife community.'] },
   { q: 'What must I do to get my certificate?', a: ['Our Edu portal tracks your progress. Complete about 75% of the classes, tutorials, assignments and tasks and you get your certificate.', 'We need to be sure you are proficient in what you learned before we certify you.'] },
