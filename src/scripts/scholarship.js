@@ -1,6 +1,6 @@
 import {
-  SCHOLARSHIP, SHOW_PLACEHOLDERS, tracks, valueItems, applicationPrompts,
-  awardNightVideo, communityTiles, videoTestimonials, faqs,
+  SCHOLARSHIP, SHOW_PLACEHOLDERS, tracks, whatYouGet, applicationPrompts,
+  awardNightVideo, videoTestimonials, faqs,
 } from '../data/scholarship.js';
 import { homeTestimonials } from '../data/testimonials.js';
 import { WEB3FORMS_ACCESS_KEY } from '../components/RegistrationModal.js';
@@ -31,12 +31,11 @@ const icon = (k, cls = 'w-6 h-6') => `<svg class="${cls}" viewBox="0 0 24 24" fi
 /* ---------- static text from config ---------- */
 function fillStatic() {
   const fee = naira(SCHOLARSHIP.certificateFee);
-  $('fee-inline').textContent = fee;
+  const set = (id, fn) => { const el = $(id); if (el) fn(el); };
+  set('fee-inline', (e) => { e.textContent = fee; });
   document.querySelectorAll('.summary-fee').forEach((el) => { el.textContent = fee; });
-  $('receipt-value').textContent = naira(SCHOLARSHIP.valueNaira);
-  $('payment-note').textContent = SCHOLARSHIP.paymentTimingNote || '';
-  $('success-telegram').href = SCHOLARSHIP.telegramUrl;
-  $('closed-telegram').href = SCHOLARSHIP.telegramUrl;
+  set('receipt-value', (e) => { e.textContent = naira(SCHOLARSHIP.valueNaira); });
+  ['success-whatsapp', 'closed-whatsapp', 'faq-whatsapp', 'seat-whatsapp'].forEach((id) => set(id, (e) => { e.href = SCHOLARSHIP.whatsappUrl; }));
   $('checkout-submit-text').textContent = SCHOLARSHIP.collectPaymentOnApply ? `Submit application and pay ${fee}` : 'Submit my application';
   $('reason-hint').textContent = `At least ${SCHOLARSHIP.minReasonLength} characters`;
 
@@ -66,7 +65,7 @@ function initCountdown() {
   const end = iso ? new Date(iso).getTime() : NaN;
   if (Number.isNaN(end)) {
     boxes.classList.add('hidden');
-    text.textContent = SHOW_PLACEHOLDERS ? 'Closing date announced soon' : 'Limited registration period';
+    text.textContent = 'Applications closing soon';
     return;
   }
   text.textContent = SCHOLARSHIP.deadlineLabel || '';
@@ -145,9 +144,6 @@ function selectTrack(id) {
 }
 
 /* ---------- AI chips, rewards, value ---------- */
-function renderAiChips() {
-  $('ai-chips').innerHTML = tracks.map((t) => `<span class="inline-flex items-center gap-2 pl-2 pr-3.5 py-1.5 rounded-full bg-white text-xs font-bold"><span class="flex w-6 h-6 rounded-full items-center justify-center" style="background:${t.tint}">${icon(t.icon, 'w-3.5 h-3.5')}</span>${esc(t.title)}</span>`).join('');
-}
 
 function renderRewardList() {
   const items = [
@@ -163,30 +159,20 @@ function renderRewardList() {
 }
 
 function renderValue() {
-  $('value-list').innerHTML = valueItems.map((v) => `
-    <li class="flex items-start gap-4 p-5 sm:p-6">
-      <span class="flex w-10 h-10 shrink-0 rounded-xl bg-[#FEF3D6] items-center justify-center">${icon(v.icon, 'w-5 h-5')}</span>
-      <div><p class="font-bold">${esc(v.title)}</p><p class="text-sm text-gray-600 mt-0.5">${esc(v.text)}</p></div>
+  $('value-list').innerHTML = whatYouGet.map((t) => `
+    <li class="flex items-start gap-4 px-5 py-4 sm:px-6">
+      <span class="mt-0.5 w-6 h-6 rounded-full bg-[#FEF3D6] text-[#946300] text-xs font-bold flex items-center justify-center shrink-0">✓</span>
+      <p class="text-sm sm:text-base font-semibold leading-snug">${esc(t)}</p>
     </li>`).join('');
 }
 
 /* ---------- community ---------- */
-function renderCommunity() {
+function renderAwardVideo() {
   const v = awardNightVideo;
-  let media;
-  if (v.youtubeId) media = `<iframe class="w-full h-full aspect-video" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtubeId)}" title="${esc(v.caption)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-  else if (v.mp4) media = `<video class="w-full h-full aspect-video object-cover bg-black" controls preload="metadata" playsinline ${v.poster ? `poster="${esc(v.poster)}"` : ''} src="${esc(v.mp4)}"></video>`;
-  else media = `<div class="w-full aspect-video flex flex-col items-center justify-center gap-3 bg-[#EDE4FF] text-center p-6">
-      <span class="w-16 h-16 rounded-full bg-[#111624] text-white flex items-center justify-center"><svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-      <p class="font-bold">Award night video coming soon</p></div>`;
-  $('award-video').innerHTML = `<figure class="rounded-3xl overflow-hidden bg-white border border-[#EAE8E3] h-full flex flex-col">
-      <div class="flex-1 bg-[#EDE4FF]">${media}</div>
-      <figcaption class="p-5"><p class="text-[11px] font-semibold uppercase tracking-wider text-[#9B7641]">Community highlight</p><p class="font-extrabold">${esc(v.caption)}</p></figcaption></figure>`;
-  $('community-tiles').innerHTML = communityTiles.map((t) => `
-    <div class="rounded-3xl overflow-hidden flex" style="background:${t.tint}">
-      ${t.src ? `<img src="${esc(t.src)}" alt="${esc(t.title)}" class="w-28 object-cover" loading="lazy">` : ''}
-      <div class="p-6"><p class="text-[10px] font-semibold uppercase tracking-wider text-[#111624]/55">${esc(t.tag)}</p><p class="font-extrabold mt-1">${esc(t.title)}</p><p class="text-sm text-gray-700 mt-1">${esc(t.text)}</p></div>
-    </div>`).join('');
+  const box = $('award-video');
+  if (v.youtubeId) box.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtubeId)}" title="${esc(v.caption)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  else if (v.mp4) box.innerHTML = `<video class="w-full h-full object-cover bg-black" controls preload="metadata" playsinline ${v.poster ? `poster="${esc(v.poster)}"` : ''} src="${esc(v.mp4)}"></video>`;
+  else box.innerHTML = `<div class="w-full h-full flex items-center justify-center bg-[#EDE4FF] text-sm font-bold">Award night video coming soon</div>`;
 }
 
 function renderTestimonials() {
@@ -206,12 +192,11 @@ function renderTestimonials() {
 
 function renderVideos() {
   $('video-grid').innerHTML = videoTestimonials.map((v) => {
-    const label = v.name ? `<p class="text-sm font-extrabold">${esc(v.name)}</p>${v.role ? `<p class="text-xs text-gray-500">${esc(v.role)}</p>` : ''}` : '';
     let media;
     if (v.youtubeId) media = `<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtubeId)}" title="${esc(v.name || 'Learner testimonial')}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-    else if (v.mp4) media = `<video class="w-full h-full object-cover bg-black" controls preload="metadata" playsinline ${v.poster ? `poster="${esc(v.poster)}"` : ''} src="${esc(v.mp4)}"></video>`;
+    else if (v.mp4) media = `<video class="w-full h-full object-cover bg-black" controls preload="metadata" playsinline aria-label="${esc([v.name, v.role].filter(Boolean).join(', '))}" ${v.poster ? `poster="${esc(v.poster)}"` : ''} src="${esc(v.mp4)}"></video>`;
     else media = `<div class="w-full h-full flex flex-col items-center justify-center gap-3 bg-[#EDE4FF] text-center p-4"><span class="w-14 h-14 rounded-full bg-[#111624] text-white flex items-center justify-center"><svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><p class="text-sm font-bold">Video testimonial</p><p class="text-xs text-gray-600">Coming soon</p></div>`;
-    return `<figure class="snap-start shrink-0 w-[68%] sm:w-[40%] lg:w-auto rounded-3xl overflow-hidden bg-white border border-[#EAE8E3]"><div class="aspect-[9/16] bg-black">${media}</div>${label ? `<figcaption class="p-4">${label}</figcaption>` : ''}</figure>`;
+    return `<figure class="snap-start shrink-0 w-[88%] sm:w-[60%] lg:w-auto rounded-3xl overflow-hidden bg-white border border-[#EAE8E3]"><div class="aspect-video bg-black">${media}</div></figure>`;
   }).join('');
 }
 
@@ -223,7 +208,7 @@ function renderFaq() {
     __PRIZE_NOTE__: SCHOLARSHIP.prizeRulesNote,
   }[line] ?? line);
   $('faq-list').innerHTML = faqs.map((f, i) => {
-    const paras = f.a.map(fill).filter(Boolean).map((p) => `<p class="whitespace-pre-line">${esc(p)}</p>`).join('');
+    const paras = f.a.map((p) => (typeof p === 'object' ? (SHOW_PLACEHOLDERS ? `<p class="rounded-xl bg-amber-50 border border-amber-200 text-amber-900 px-3 py-2 text-xs font-semibold">To confirm (MTL): ${esc(p.tbc)}</p>` : '') : `<p class="whitespace-pre-line">${esc(fill(p))}</p>`)).join('');
     return `<div class="bg-white border border-[#EAE8E3] rounded-2xl">
       <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 text-left px-5 py-4" aria-expanded="false" aria-controls="faq-a-${i}">
         <span class="text-sm sm:text-base font-bold">${esc(f.q)}</span>
@@ -359,19 +344,129 @@ function initStickyCta() {
   new IntersectionObserver(([e]) => { applyVisible = e.isIntersecting; update(); }).observe(apply);
 }
 
+/* ---------- webinar seat offer (skip the application, pay to secure a seat) ---------- */
+const seat = { open: false, busy: false, trackId: null, timer: null };
+
+function webinarEnd() {
+  const iso = SCHOLARSHIP.webinarOffer?.endISO;
+  const t = iso ? new Date(iso).getTime() : NaN;
+  return Number.isNaN(t) ? null : t;
+}
+function webinarIsOpen() {
+  const w = SCHOLARSHIP.webinarOffer;
+  if (!w?.enabled) return false;
+  const end = webinarEnd();
+  return end === null || Date.now() < end;
+}
+
+function setApplicationDisabled(off) {
+  const panel = $('application-panel');
+  panel.classList.toggle('opacity-50', off);
+  panel.classList.toggle('pointer-events-none', off);
+  panel.classList.toggle('select-none', off);
+  panel.setAttribute('aria-disabled', String(off));
+  panel.querySelectorAll('input, textarea, button').forEach((el) => { el.disabled = off; });
+  $('application-paused').classList.toggle('hidden', !off);
+}
+
+function paintSeatTimer() {
+  const boxes = $('seat-countdown'); const note = $('seat-timer-note'); const btn = $('seat-open');
+  const end = webinarEnd();
+  if (!webinarIsOpen()) {
+    boxes.innerHTML = '';
+    note.textContent = 'The seat offer has closed.';
+    btn.disabled = true; btn.textContent = 'Seat offer closed';
+    $('seat-form-wrap').classList.add('hidden');
+    setApplicationDisabled(false);
+    if (seat.timer) { clearInterval(seat.timer); seat.timer = null; }
+    return;
+  }
+  if (end === null) { boxes.innerHTML = ''; note.textContent = SHOW_PLACEHOLDERS ? 'Timer starts when the seat window is set.' : ''; return; }
+  const ms = end - Date.now();
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1e3) % 60;
+  boxes.innerHTML = [['Days', d], ['Hrs', h], ['Min', m], ['Sec', sec]].map(([l, v]) => `
+    <div class="min-w-[56px] text-center bg-white border border-[#EBDDB4] rounded-xl px-2 py-2">
+      <div class="text-xl font-extrabold tabular-nums leading-tight">${String(v).padStart(2, '0')}</div>
+      <div class="text-[9px] uppercase tracking-wider text-gray-500 font-semibold">${l}</div></div>`).join('');
+  note.textContent = 'Left to secure your seat without applying.';
+}
+
+function seatError(msg) { const el = $('seat-error'); el.textContent = msg; el.classList.toggle('hidden', !msg); }
+
+async function onSeatSubmit(e) {
+  e.preventDefault();
+  if (seat.busy) return;
+  seatError('');
+  if (!webinarIsOpen()) { seatError('The seat offer has closed.'); paintSeatTimer(); return; }
+  const name = $('seat-name').value.trim(), email = $('seat-email').value.trim(), phone = $('seat-phone').value.trim();
+  if (!seat.trackId) return seatError('Please choose a path.');
+  if (name.length < 3 || !name.includes(' ')) return seatError('Please enter your full name (first and last).');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return seatError('Please enter a valid email address.');
+  if (phone.replace(/\D/g, '').length < 10) return seatError('Please enter a valid phone number.');
+  if (!$('seat-consent').checked) return seatError('Please accept the Terms and Privacy Policy to continue.');
+  if (!SCHOLARSHIP.flutterwavePublicKey) return seatError('Payments are not switched on yet (missing VITE_FLW_PUBLIC_KEY).');
+
+  const track = tracks.find((t) => t.id === seat.trackId);
+  const ref = `${SCHOLARSHIP.txRefPrefix}-W-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  seat.busy = true; $('seat-submit').disabled = true; $('seat-submit-text').textContent = 'Please wait…';
+  const reset = () => { seat.busy = false; $('seat-submit').disabled = false; $('seat-submit-text').textContent = 'Continue to payment'; };
+  try {
+    // keep the lead even if the payment is not completed
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: WEB3FORMS_ACCESS_KEY, subject: `Webinar seat started: ${track.title}`, from_name: 'MoonTechLife scholarship page', name, email, phone, track: track.title, type: 'webinar-seat', reference: ref }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success === false) throw new Error('We could not save your details. Please try again, or email Team@moontechlife.com.');
+    await loadFlutterwave();
+    window.FlutterwaveCheckout({
+      public_key: SCHOLARSHIP.flutterwavePublicKey, tx_ref: ref, amount: SCHOLARSHIP.certificateFee, currency: SCHOLARSHIP.currency,
+      payment_options: 'card,banktransfer,ussd',
+      customer: { email, phone_number: phone, name },
+      meta: { type: 'webinar-seat', track: track.id, track_title: track.title, cohort: 'cohort-2' },
+      customizations: { title: 'MoonTechLife', description: '100 Days Tech Challenge: webinar seat (Cohort 2)', logo: `${location.origin}/assets/images/logo-header.png` },
+      // The client callback is NOT proof of payment. The backend webhook verifies it.
+      callback: (r) => {
+        reset();
+        if (r && (r.status === 'successful' || r.status === 'completed')) {
+          $('seat-form-wrap').classList.add('hidden'); $('seat-success').classList.remove('hidden');
+          $('seat-success-text').textContent = `Thank you, ${name.split(' ')[0]}. We are confirming your payment and will contact ${email} with your next steps.`;
+          $('seat-ref').textContent = ref;
+        } else seatError('Payment was not completed. You can try again while the seat offer is open.');
+      },
+      onclose: reset,
+    });
+  } catch (ex) { seatError(ex.message); reset(); }
+}
+
+function initWebinar() {
+  const box = $('webinar-offer');
+  if (!SCHOLARSHIP.webinarOffer?.enabled) return;
+  box.classList.remove('hidden');
+  $('seat-track-options').innerHTML = tracks.map((t) => `
+    <label class="flex items-center gap-2 p-3 rounded-2xl border border-gray-200 bg-white cursor-pointer text-xs font-semibold transition-colors hover:border-[#9B7641]/60 has-[:checked]:border-[#9B7641] has-[:checked]:bg-[#FFF6DD]">
+      <input type="radio" name="seat-track" value="${esc(t.id)}" class="accent-[#9B7641] w-3.5 h-3.5 shrink-0"><span>${esc(t.title)}</span></label>`).join('');
+  document.querySelectorAll('input[name="seat-track"]').forEach((r) => r.addEventListener('change', () => { seat.trackId = r.value; }));
+  $('seat-open').addEventListener('click', () => $('seat-form-wrap').classList.toggle('hidden'));
+  $('seat-form').addEventListener('submit', onSeatSubmit);
+  setApplicationDisabled(webinarIsOpen());
+  paintSeatTimer();
+  seat.timer = setInterval(paintSeatTimer, 1000);
+}
+
 export function initScholarshipPage() {
   fillStatic();
   renderDemand();
   initCountdown();
   renderPaths();
-  renderAiChips();
   renderRewardList();
   renderValue();
-  renderCommunity();
+  renderAwardVideo();
   renderTestimonials();
   renderVideos();
   renderFaq();
   initReasonCount();
   initStickyCta();
   $('checkout-form').addEventListener('submit', onSubmit);
+  initWebinar();
 }

@@ -16,5 +16,6 @@ Files: scholarship.html, src/scripts/scholarship.js, src/data/scholarship.js, ap
 - Flutterwave secret key and webhook hash stay server-side (api/flutterwave-webhook.js). The browser callback is never proof of payment.
 - api/slots.js and api/_store.js are no longer used by the page.
 - Hero image: the Canva generated image link was only a thumbnail here; swap public/assets/images/hero-students-transparent.png if you download a full-size one.
-- Video testimonials: edit videoTestimonials[] in the data file.
+- Video testimonials: edit videoTestimonials[] in the data file (files in public/assets/videos).
+- Webinar offer: set SCHOLARSHIP.webinarOffer.endISO (the seat window end). Needs VITE_FLW_PUBLIC_KEY for payment.
 - Confirm you hold licences for the stock images (robot, laptop, couple).

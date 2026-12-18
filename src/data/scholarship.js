@@ -27,7 +27,14 @@ export const SCHOLARSHIP = {
   minReasonLength: 120,
   flutterwavePublicKey: import.meta.env.VITE_FLW_PUBLIC_KEY || '',
   txRefPrefix: 'MTL-C2',
-  telegramUrl: 'https://t.me/+JmmhQa3YglI3NmY8',
+  whatsappUrl: 'https://whatsapp.com/channel/0029Vb93Gpw4CrfjdOLnCO1z',
+
+  // ---- WEBINAR SEAT OFFER ----
+  // Webinar attendees can secure a seat WITHOUT applying, for a limited window. While it is open the application form is greyed out.
+  webinarOffer: {
+    enabled: true,
+    endISO: null,                 // REQUIRED: when the seat window closes, e.g. '2026-12-22T23:59:00+01:00'. Timer counts down to this.
+  },
 };
 
 /** Show friendly placeholders (e.g. "closing date to be announced") until real values are set. Set false at launch. */
@@ -100,14 +107,16 @@ export const tracks = [
   },
 ];
 
-export const valueItems = [
-  { icon: 'book', title: 'Access to the learning programme', text: 'The full 100 Days Tech Challenge for your chosen path.' },
-  { icon: 'code', title: 'Digital skills training', text: 'Hands-on training in a skill you can use.' },
-  { icon: 'spark', title: 'AI-integrated learning', text: 'Your skill taught alongside the AI tools that go with it.' },
-  { icon: 'people', title: 'Mentorship and community access', text: 'Guidance from mentors and an active tech community around you.' },
-  { icon: 'briefcase', title: 'Career readiness guidance', text: 'Guidance on building a portfolio, pitching for clients and finding jobs. Opportunities are pursued, not promised.' },
-  { icon: 'hammer', title: 'Practical learning experiences', text: 'Work on real tasks so you finish with something to show.' },
-  { icon: 'gift', title: 'Programme rewards and opportunities', text: 'A chance to win prizes and to be considered for internship opportunities.' },
+export const whatYouGet = [
+  '100 days of training in one tech skill, from the beginning',
+  'A tutor who teaches you every week and helps you when you get stuck',
+  'AI tools, so you can work smarter and faster',
+  'Real projects and work you can show clients and employers',
+  'How to find clients and jobs, and what to say when you reach out',
+  'A community, social nights and game nights, so you do not learn alone',
+  'Your certificate when you complete the challenge',
+  'Internship opportunities for students who do well',
+  'Laptops to be won, freebies, and ₦100,000 for the best student',
 ];
 
 /** What applicants should cover in their reason (shown on the page and as the form helper). */
@@ -118,14 +127,10 @@ export const applicationPrompts = [
 ];
 
 /** Award night video. { mp4, poster } or { youtubeId }. Both null shows a placeholder. */
-export const awardNightVideo = { mp4: null, youtubeId: null, poster: null, caption: 'Capstone Awards Night' };
+export const awardNightVideo = { mp4: '/assets/videos/capstone-awards-night.mp4', youtubeId: null, poster: '/assets/images/poster-capstone-awards-night.jpg', caption: 'Capstone Awards Night' };
 
 /** Community tiles: only what exists today (virtual community). Add src for a photo. Add or remove freely. */
-export const communityTiles = [
-  { tag: 'Celebrations', title: 'Winners and achievements', text: 'Learners recognised for what they built.', src: null, tint: '#FEF3D6' },
-  { tag: 'Mentorship', title: 'Guidance along the way', text: 'Mentors who help you get unstuck.', src: null, tint: '#E0E9FE' },
-  { tag: 'Community', title: 'Activities and conversations', text: 'A community that talks, shares and shows up.', src: null, tint: '#F0E7FF' },
-];
+
 
 /**
  * Video testimonials (shown directly under the hero). Add one object per video:
@@ -133,26 +138,24 @@ export const communityTiles = [
  * Entries with no mp4/youtubeId render as sized placeholders. Delete the extras once real videos are in.
  */
 export const videoTestimonials = [
-  { name: null, role: null, mp4: null, youtubeId: null, poster: null },
-  { name: null, role: null, mp4: null, youtubeId: null, poster: null },
-  { name: null, role: null, mp4: null, youtubeId: null, poster: null },
-  { name: null, role: null, mp4: null, youtubeId: null, poster: null },
+  { name: 'Bishop', role: 'Cybersecurity', mp4: '/assets/videos/bishop-cybersecurity.mp4', youtubeId: null, poster: '/assets/images/poster-bishop-cybersecurity.jpg' },
+  { name: 'Maria', role: 'UI/UX Design', mp4: '/assets/videos/maria-uiux.mp4', youtubeId: null, poster: '/assets/images/poster-maria-uiux.jpg' },
+  { name: 'Sarah', role: 'Video Editing', mp4: '/assets/videos/sarah-video-editing.mp4', youtubeId: null, poster: '/assets/images/poster-sarah-video-editing.jpg' },
 ];
 
+/**
+ * FAQs. Each answer is an array of paragraphs. { tbc: '...' } marks a fact MTL still has to confirm:
+ * it shows as an amber "to confirm" note while SHOW_PLACEHOLDERS is true, and is hidden when it is false.
+ */
 export const faqs = [
-  { q: 'What exactly is the 100 Days Tech Challenge?', a: ['It is MoonTechLife\'s virtual programme where you pick one digital skill and build it over 100 days. Alongside the skill, you learn the AI tools that go with it, get mentorship and take part in community activities.', 'Beyond the skill, you are guided on building a portfolio and on how to find clients and jobs. You finish with practical work you can show and a MoonTechLife certificate. This is Cohort 2.'] },
-  { q: 'Who can participate?', a: ['Anyone who wants to learn a digital skill. That includes complete beginners, people already learning who want structure, and professionals adding a new skill.', 'The scholarship is a separate step: you apply for it and explain why you need it.'] },
-  { q: 'Do I need previous experience?', a: ['No. Several paths are designed for beginners and start from the basics. Each path page tells you who it suits, and the course finder on our Courses page can help you choose.', 'If you are not sure which path fits, write to us at Team@moontechlife.com before applying.'] },
-  { q: 'What skills can I choose from?', a: ['Seven paths: Product Design, Web Development, Data Analysis, Cybersecurity, Digital Marketing, AI Automation and Video Editing. You choose one when you apply. The Learning paths section above explains what each one covers.'] },
-  { q: 'How does the AI-integrated learning work?', a: ['AI is part of how each path is taught, not an extra topic at the end. In Video Editing you explore AI tools that make editing faster. In Data Analysis you learn how AI supports your analysis. In Web Development you use AI to help write and debug code. In AI Automation, building with AI is the skill itself.', 'You still learn the craft and the fundamentals. AI is there to make you more productive and to prepare you for workplaces where it is becoming normal.'] },
-  { q: 'How will the programme be delivered?', a: ['The programme is virtual, so you can take part from wherever you are. You learn through the MoonTechLife learning portal and connect with mentors and other learners in our community channels.', 'There are no physical classes to attend.'] },
-  { q: 'Will I have access to mentors?', a: ['Yes. Mentorship is part of the programme. Mentors guide you, help you get unstuck and give you direction, and you learn alongside a community of other participants.'] },
-  { q: 'Will I learn how to get clients and jobs?', a: ['Yes. Career readiness is part of the challenge, not an afterthought. You are guided on how to build a professional portfolio, pitch your services to potential clients, find the places and platforms where clients look, search for relevant jobs, and position yourself and communicate your value.', 'This is guidance on how to pursue opportunities. We do not promise that any participant will get a job or a client.'] },
-  { q: 'What happens after I complete the programme?', a: ['You receive your MoonTechLife certificate and keep the practical work you built during the programme. Throughout the challenge you are also guided on turning your skill into opportunities: building a professional portfolio, pitching your services to clients, finding platforms where clients look, and searching and applying for jobs. You also stay part of the MoonTechLife community.', 'We guide you on how to pursue these opportunities. We do not promise that any participant will get a job or a client.', 'Participants may also be considered for internship opportunities where they are available. These are not guaranteed.'] },
-  { q: 'How does the certificate payment work?', a: ['The programme normally has a value of ₦380,000. For this cohort the training is offered on scholarship, and the amount you pay is the ₦17,500 certificate payment. Payments are made securely through Flutterwave.', '__PAYMENT_NOTE__'] },
-  { q: 'Why is the programme valued at ₦380,000?', a: ['The value reflects everything you get access to, not just a set of lessons:', '• The full learning programme and skills training for your chosen path.\n• AI-integrated learning, so you learn the tools that go with the skill.\n• Mentorship and access to an active tech community.\n• Practical learning experiences that leave you with real work.\n• Career readiness guidance: portfolio, pitching, finding clients and jobs.\n• A chance to win prizes and to be considered for internship opportunities.'] },
-  { q: 'How does the scholarship application work?', a: ['You fill in the application form and explain why you need the scholarship: your circumstances, your aspirations and how financial support would make a difference to your learning.', 'There are 100 scholarship slots available for each learning track. Applications are considered through MoonTechLife\'s selection process, based on your application and the strength of your reasoning, not on how quickly you apply. Applying does not guarantee a scholarship.', '__SELECTION_NOTE__'] },
-  { q: 'How can I qualify for the laptop giveaway and other prizes?', a: ['Participants stand a chance to win laptops and other giveaways as part of the programme. Taking part in the programme and its community activities is how you put yourself in the running.', 'Prizes are not guaranteed to every participant, and we do not promise a specific number or type of prize.', '__PRIZE_NOTE__'] },
-  { q: 'Are there internship opportunities?', a: ['Practical experience is built into the programme, and participants may be considered for internship opportunities. These depend on what is available, and they are not guaranteed to every participant.'] },
-  { q: 'How do I register?', a: ['1. Choose your path.\n2. Complete the scholarship application and tell us why you need the scholarship.\n3. We review applications and contact you by email.\n4. If you are selected, you complete the ₦17,500 certificate payment and we send your learning portal access to your email.'] },
+  { q: 'Can I join if I know nothing about tech?', a: ['Yes. You can start with no knowledge of tech. That is who this is for. You pick one skill and learn it from the beginning.'] },
+  { q: 'Are classes live or recorded?', a: ['Your tutor teaches you every week, and you can ask questions and get help when you are stuck.', { tbc: 'Confirm whether classes are live, recorded, or both, and where they happen.' }] },
+  { q: 'How much time do I need every week?', a: [{ tbc: 'Confirm the weekly time commitment (hours per week).' }] },
+  { q: 'Can I learn with only my phone?', a: [{ tbc: 'Confirm whether a phone is enough for each of the 7 paths, or which paths need a laptop.' }] },
+  { q: 'Who will teach me?', a: ['A tutor teaches you every week and helps you when you get stuck. You also learn alongside other students in the MoonTechLife community.'] },
+  { q: 'What must I do to get my certificate?', a: ['You get your certificate when you complete the 100 Days Tech Challenge.', { tbc: 'Confirm what counts as completing it (for example attendance, projects, capstone) and the ₦17,500 payment step.' }] },
+  { q: 'Is ₦17,500 the only payment?', a: ['Yes. The ₦380,000 programme is covered by the scholarship, so you only pay ₦17,500 for your certificate. MTL will not ask you for any registration fee later.'] },
+  { q: 'How will I know if I am selected?', a: ['We contact selected applicants using the details on their application.', { tbc: 'Confirm how and when applicants are told (email, WhatsApp, date).' }] },
+  { q: 'How do I win a laptop or the ₦100,000?', a: ['Laptops are to be won, and ₦100,000 goes to the best student.', { tbc: 'Confirm how winners are chosen and how many laptops.' }] },
+  { q: 'Will you get me a job or clients?', a: ['We do not promise jobs or clients. What we do is teach you how to show your work, where to find clients and jobs, and what to say when you reach out. Students who do well get internship opportunities.'] },
 ];
