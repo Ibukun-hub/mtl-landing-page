@@ -190,28 +190,45 @@ function renderTestimonials() {
     </a>`).join('');
 }
 
-function renderVideos() {
-  // Every card is the same size (square). Landscape and portrait videos sit centred inside it, over a soft blur of their own cover.
-  $('video-grid').innerHTML = videoTestimonials.map((v) => {
-    const fit = v.portrait ? 'h-full aspect-[9/16]' : 'w-full aspect-video';
-    let media;
-    if (v.youtubeId) media = `<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtubeId)}" title="${esc(v.name || 'Learner testimonial')}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-    else if (v.mp4) media = `<video class="w-full h-full object-contain bg-black" controls preload="metadata" playsinline aria-label="${esc([v.name, v.role].filter(Boolean).join(', '))}" ${v.poster ? `poster="${esc(v.poster)}"` : ''} src="${esc(v.mp4)}"></video>`;
-    else media = `<div class="w-full h-full flex flex-col items-center justify-center gap-3 bg-[#EDE4FF] text-center p-4"><span class="w-14 h-14 rounded-full bg-[#111624] text-white flex items-center justify-center"><svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><p class="text-sm font-bold">Video testimonial</p><p class="text-xs text-gray-600">Coming soon</p></div>`;
-    const bg = v.poster ? `<div aria-hidden="true" class="absolute inset-0 bg-cover bg-center scale-125 blur-2xl opacity-70" style="background-image:url('${esc(v.poster)}')"></div>` : '';
-    return `<figure class="snap-start shrink-0 w-[80%] sm:w-[46%] lg:w-auto rounded-3xl overflow-hidden bg-[#111624] border border-[#EAE8E3]"><div class="relative aspect-square flex items-center justify-center">${bg}<div class="relative ${fit} bg-black">${media}</div></div></figure>`;
-  }).join('');
+/* ---------- video testimonials + screenshots ----------
+   Every video frame is a square (1:1). The videos are exported square and every cover is designed square, so the cover fills its frame exactly. */
+function videoCard(v, sizeClass = '') {
+  let media;
+  if (v.youtubeId) media = `<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtubeId)}" title="${esc(v.name || 'Learner testimonial')}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  else if (v.mp4) media = `<video class="block w-full h-full object-cover bg-black" preload="metadata" playsinline aria-label="${esc([v.name, v.role].filter(Boolean).join(', '))}" ${v.poster ? `poster="${esc(v.poster)}"` : ''} src="${esc(v.mp4)}"></video>`;
+  else media = `<div class="w-full h-full flex flex-col items-center justify-center gap-3 bg-[#EDE4FF] text-center p-4"><span class="w-14 h-14 rounded-full bg-[#111624] text-white flex items-center justify-center"><svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><p class="text-sm font-bold">Video testimonial</p><p class="text-xs text-gray-600">Coming soon</p></div>`;
+  const playBtn = v.mp4 ? `<button type="button" class="video-play absolute inset-0 w-full h-full" aria-label="Play ${esc([v.name, v.role].filter(Boolean).join(', '))}"><span class="absolute right-[5%] bottom-[5%] inline-flex items-center gap-1.5 rounded-full bg-[#FDCF3C] border-2 border-white pl-3 pr-4 py-1.5 text-xs sm:text-sm font-bold text-[#111624] shadow-sm"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg>Watch</span></button>` : '';
+  return `<figure class="${sizeClass} rounded-3xl overflow-hidden bg-black border border-[#EAE8E3]"><div class="relative aspect-square">${media}${playBtn}</div></figure>`;
 }
 
-/* ---------- screenshot testimonials: pastel pinned notes ---------- */
-function renderShots() {
+function shotCard(t, i) {
   const frames = ['bg-[#FEF3D6]', 'bg-[#EDE4FF]', 'bg-white'];
   const tilt = ['md:-rotate-1', 'md:rotate-1', 'md:-rotate-[0.5deg]', 'md:rotate-[0.8deg]', 'md:-rotate-1'];
-  $('shots-grid').innerHTML = screenshotTestimonials.map((t, i) => `
-    <a href="${esc(t.src)}" target="_blank" rel="noopener noreferrer" class="shot-card group relative block ${t.h > t.w ? 'lg:row-span-2' : ''} ${frames[i % 3]} border border-[#EAE8E3] rounded-3xl p-2.5 transition-transform duration-300 ${tilt[i % tilt.length]} hover:rotate-0 hover:-translate-y-1">
+  return `<a href="${esc(t.src)}" target="_blank" rel="noopener noreferrer" class="shot-card relative block ${frames[i % 3]} border border-[#EAE8E3] rounded-3xl p-2.5 transition-transform duration-300 ${tilt[i % tilt.length]} hover:rotate-0 hover:-translate-y-1">
       <span aria-hidden="true" class="absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-5 rounded-md bg-[#9B7641]/25 border border-[#9B7641]/30 -rotate-2"></span>
       <img src="${esc(t.src)}" width="${t.w}" height="${t.h}" alt="${esc(t.alt)}" loading="lazy" class="w-full h-auto rounded-2xl block">
-    </a>`).join('');
+    </a>`;
+}
+
+function renderVideos() {
+  const row = videoTestimonials.filter((v) => v.slot === 'row');
+  const opener = videoTestimonials.find((v) => v.slot === 'afterRow');
+  const last = videoTestimonials.find((v) => v.slot === 'last');
+  // Row of three: a sideways scroller on mobile, three equal columns on desktop.
+  $('video-grid').innerHTML = row.map((v) => videoCard(v, 'snap-start shrink-0 w-[80%] sm:w-[46%] lg:w-auto')).join('');
+  // Then: the next video, the screenshots, and the final video. Columns on desktop, one stack on mobile (same order).
+  const shots = screenshotTestimonials.map((t, i) => shotCard(t, i));
+  const col = (items) => `<div class="contents lg:flex lg:flex-col lg:gap-6">${items.join('')}</div>`;
+  const mosaic = col([opener && videoCard(opener), shots[0]].filter(Boolean)) + col([shots[1], shots[4]].filter(Boolean)) + col([shots[3], shots[2]].filter(Boolean));
+  const tail = last ? `<div class="lg:col-start-2">${videoCard(last)}</div>` : '';
+  $('video-mosaic').innerHTML = mosaic + tail;
+  // Tap the cover to play: the player controls appear and any other video pauses.
+  document.querySelectorAll('.video-play').forEach((btn) => btn.addEventListener('click', () => {
+    const vid = btn.parentElement.querySelector('video');
+    if (!vid) return;
+    document.querySelectorAll('#video-grid video, #video-mosaic video').forEach((o) => { if (o !== vid) o.pause(); });
+    vid.controls = true; btn.remove(); vid.play().catch(() => {});
+  }));
 }
 
 /* ---------- FAQ ---------- */
@@ -479,7 +496,6 @@ export function initScholarshipPage() {
   renderAwardVideo();
   renderTestimonials();
   renderVideos();
-  renderShots();
   renderFaq();
   initReasonCount();
   initStickyCta();

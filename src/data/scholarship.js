@@ -138,11 +138,12 @@ export const awardNightVideo = { mp4: '/assets/videos/capstone-awards-night.mp4'
  * Entries with no mp4/youtubeId render as sized placeholders. Delete the extras once real videos are in.
  */
 export const videoTestimonials = [
-  { name: 'Bishop', role: 'Cybersecurity', mp4: '/assets/videos/bishop-cybersecurity.mp4', youtubeId: null, poster: '/assets/images/poster-bishop-cybersecurity.jpg' },
-  { name: 'Maria', role: 'UI/UX Design', mp4: '/assets/videos/maria-uiux.mp4', youtubeId: null, poster: '/assets/images/poster-maria-uiux.jpg' },
-  { name: null, role: 'Cybersecurity, Cohort 1 student', portrait: true, mp4: '/assets/videos/cybersecurity-cohort1.mp4', youtubeId: null, poster: '/assets/images/poster-cybersecurity-cohort1.jpg' },
-  { name: null, role: 'AI Automation, Cohort 1 student', portrait: true, mp4: '/assets/videos/ai-automation-cohort1.mp4', youtubeId: null, poster: '/assets/images/poster-ai-automation-cohort1.jpg' },
-  { name: 'Sarah', role: 'Video Editing', mp4: '/assets/videos/sarah-video-editing.mp4', youtubeId: null, poster: '/assets/images/poster-sarah-video-editing.jpg' },
+  // slot 'row' = first row of three. 'afterRow' = opens the mosaic (before the screenshots). 'last' = the very last video.
+  { name: 'Bishop', role: 'Cybersecurity', slot: 'row', mp4: '/assets/videos/bishop-cybersecurity.mp4', youtubeId: null, poster: '/assets/images/cover-bishop-cybersecurity.jpg' },
+  { name: 'Maria', role: 'UI/UX Design', slot: 'row', mp4: '/assets/videos/maria-uiux.mp4', youtubeId: null, poster: '/assets/images/cover-maria-uiux.jpg' },
+  { name: 'Sarah', role: 'Video Editing', slot: 'row', mp4: '/assets/videos/sarah-video-editing.mp4', youtubeId: null, poster: '/assets/images/cover-sarah-video-editing.jpg' },
+  { name: null, role: 'AI Automation, Cohort 1 student', slot: 'afterRow', mp4: '/assets/videos/ai-automation-cohort1.mp4', youtubeId: null, poster: '/assets/images/cover-ai-automation-cohort1.jpg' },
+  { name: null, role: 'Cybersecurity, Cohort 1 student', slot: 'last', mp4: '/assets/videos/cybersecurity-cohort1.mp4', youtubeId: null, poster: '/assets/images/cover-cybersecurity-cohort1.jpg' },
 ];
 
 /** Screenshot testimonials (messages and posts from learners). Shown last in the testimonials area. */
