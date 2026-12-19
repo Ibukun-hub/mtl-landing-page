@@ -1,6 +1,6 @@
 import {
   SCHOLARSHIP, SHOW_PLACEHOLDERS, tracks, whatYouGet, applicationPrompts,
-  awardNightVideo, videoTestimonials, faqs,
+  awardNightVideo, videoTestimonials, screenshotTestimonials, faqs,
 } from '../data/scholarship.js';
 import { homeTestimonials } from '../data/testimonials.js';
 import { WEB3FORMS_ACCESS_KEY } from '../components/RegistrationModal.js';
@@ -196,8 +196,20 @@ function renderVideos() {
     if (v.youtubeId) media = `<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtubeId)}" title="${esc(v.name || 'Learner testimonial')}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
     else if (v.mp4) media = `<video class="w-full h-full object-cover bg-black" controls preload="metadata" playsinline aria-label="${esc([v.name, v.role].filter(Boolean).join(', '))}" ${v.poster ? `poster="${esc(v.poster)}"` : ''} src="${esc(v.mp4)}"></video>`;
     else media = `<div class="w-full h-full flex flex-col items-center justify-center gap-3 bg-[#EDE4FF] text-center p-4"><span class="w-14 h-14 rounded-full bg-[#111624] text-white flex items-center justify-center"><svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><p class="text-sm font-bold">Video testimonial</p><p class="text-xs text-gray-600">Coming soon</p></div>`;
-    return `<figure class="snap-start shrink-0 w-[88%] sm:w-[60%] lg:w-auto rounded-3xl overflow-hidden bg-white border border-[#EAE8E3]"><div class="aspect-video bg-black">${media}</div></figure>`;
+    const a = v.portrait ? 0.5625 : 1.7778;
+    return `<figure style="--a:${a}" class="snap-start shrink-0 ${v.portrait ? 'w-[58%] sm:w-[34%]' : 'w-[88%] sm:w-[60%]'} lg:w-auto lg:[flex:var(--a)_1_calc(var(--a)*300px)] rounded-3xl overflow-hidden bg-white border border-[#EAE8E3]"><div class="${v.portrait ? 'aspect-[9/16]' : 'aspect-video'} bg-black">${media}</div></figure>`;
   }).join('');
+}
+
+/* ---------- screenshot testimonials: pastel pinned notes ---------- */
+function renderShots() {
+  const frames = ['bg-[#FEF3D6]', 'bg-[#EDE4FF]', 'bg-white'];
+  const tilt = ['md:-rotate-1', 'md:rotate-1', 'md:-rotate-[0.5deg]', 'md:rotate-[0.8deg]', 'md:-rotate-1'];
+  $('shots-grid').innerHTML = screenshotTestimonials.map((t, i) => `
+    <a href="${esc(t.src)}" target="_blank" rel="noopener noreferrer" class="shot-card group relative block ${t.h > t.w ? 'lg:row-span-2' : ''} ${frames[i % 3]} border border-[#EAE8E3] rounded-3xl p-2.5 transition-transform duration-300 ${tilt[i % tilt.length]} hover:rotate-0 hover:-translate-y-1">
+      <span aria-hidden="true" class="absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-5 rounded-md bg-[#9B7641]/25 border border-[#9B7641]/30 -rotate-2"></span>
+      <img src="${esc(t.src)}" width="${t.w}" height="${t.h}" alt="${esc(t.alt)}" loading="lazy" class="w-full h-auto rounded-2xl block">
+    </a>`).join('');
 }
 
 /* ---------- FAQ ---------- */
@@ -465,6 +477,7 @@ export function initScholarshipPage() {
   renderAwardVideo();
   renderTestimonials();
   renderVideos();
+  renderShots();
   renderFaq();
   initReasonCount();
   initStickyCta();

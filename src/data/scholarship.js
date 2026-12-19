@@ -140,7 +140,18 @@ export const awardNightVideo = { mp4: '/assets/videos/capstone-awards-night.mp4'
 export const videoTestimonials = [
   { name: 'Bishop', role: 'Cybersecurity', mp4: '/assets/videos/bishop-cybersecurity.mp4', youtubeId: null, poster: '/assets/images/poster-bishop-cybersecurity.jpg' },
   { name: 'Maria', role: 'UI/UX Design', mp4: '/assets/videos/maria-uiux.mp4', youtubeId: null, poster: '/assets/images/poster-maria-uiux.jpg' },
+  { name: null, role: 'Cybersecurity, Cohort 1 student', portrait: true, mp4: '/assets/videos/cybersecurity-cohort1.mp4', youtubeId: null, poster: '/assets/images/poster-cybersecurity-cohort1.jpg' },
+  { name: null, role: 'AI Automation, Cohort 1 student', portrait: true, mp4: '/assets/videos/ai-automation-cohort1.mp4', youtubeId: null, poster: '/assets/images/poster-ai-automation-cohort1.jpg' },
   { name: 'Sarah', role: 'Video Editing', mp4: '/assets/videos/sarah-video-editing.mp4', youtubeId: null, poster: '/assets/images/poster-sarah-video-editing.jpg' },
+];
+
+/** Screenshot testimonials (messages and posts from learners). Shown last in the testimonials area. */
+export const screenshotTestimonials = [
+  { src: '/assets/images/shot-community-websites-no-code.jpg', w: 1000, h: 708, alt: 'A learner writes in the community chat that they never knew they could build websites without coding, just by using good prompts, and that the challenge changed their mindset.' },
+  { src: '/assets/images/shot-linkedin-uiux-certificate.jpg', w: 968, h: 1280, alt: 'A LinkedIn post from a learner announcing they completed the 100 Days Tech Challenge by MoonTech Life Community and earned their UI/UX design certificate.' },
+  { src: '/assets/images/shot-bishop-cybersecurity.jpg', w: 1000, h: 684, alt: 'A message from Bishop saying the community did not just teach him cybersecurity, it taught him how to take himself seriously.' },
+  { src: '/assets/images/shot-chat-community-manager-tutor.jpg', w: 1000, h: 732, alt: 'A chat where a learner says that after mentioning their digital marketing background on a call for a community manager role, the company offered them a tutor position.' },
+  { src: '/assets/images/shot-community-css-class.jpg', w: 1000, h: 474, alt: 'A learner writes that yesterday\'s class was amazing and they learned new CSS elements that work well when added to coding.' },
 ];
 
 /**
