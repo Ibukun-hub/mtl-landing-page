@@ -87,8 +87,12 @@
       <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight leading-tight">Hear it from the learners</h2>
       <p class="text-sm sm:text-base text-gray-600">Learners from the MoonTechLife community share what the challenge meant for them.</p>
     </div>
-    <div id="video-grid" class="flex lg:grid lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pb-2"></div>
-    <div id="video-mosaic" class="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start max-w-[1216px] mx-auto"></div>
+    <div id="video-grid" class="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0 pb-4 [scrollbar-width:thin]" role="region" aria-label="Learner videos and messages, swipe sideways to see more" tabindex="0"></div>
+    <div class="mt-4 flex items-center justify-center gap-3">
+      <button id="video-prev" type="button" aria-label="Previous" class="w-11 h-11 rounded-full border border-[#EAE8E3] bg-white text-[#111624] flex items-center justify-center transition hover:border-[#9B7641] disabled:opacity-30 disabled:pointer-events-none"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg></button>
+      <span class="text-xs font-semibold text-gray-500">Swipe or slide to see more</span>
+      <button id="video-next" type="button" aria-label="Next" class="w-11 h-11 rounded-full border border-[#EAE8E3] bg-white text-[#111624] flex items-center justify-center transition hover:border-[#9B7641] disabled:opacity-30 disabled:pointer-events-none"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
+    </div>
   </div>
 </section>
 
