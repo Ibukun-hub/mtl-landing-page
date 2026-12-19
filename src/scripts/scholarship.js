@@ -191,13 +191,15 @@ function renderTestimonials() {
 }
 
 function renderVideos() {
+  // Every card is the same size (square). Landscape and portrait videos sit centred inside it, over a soft blur of their own cover.
   $('video-grid').innerHTML = videoTestimonials.map((v) => {
+    const fit = v.portrait ? 'h-full aspect-[9/16]' : 'w-full aspect-video';
     let media;
     if (v.youtubeId) media = `<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtubeId)}" title="${esc(v.name || 'Learner testimonial')}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-    else if (v.mp4) media = `<video class="w-full h-full object-cover bg-black" controls preload="metadata" playsinline aria-label="${esc([v.name, v.role].filter(Boolean).join(', '))}" ${v.poster ? `poster="${esc(v.poster)}"` : ''} src="${esc(v.mp4)}"></video>`;
+    else if (v.mp4) media = `<video class="w-full h-full object-contain bg-black" controls preload="metadata" playsinline aria-label="${esc([v.name, v.role].filter(Boolean).join(', '))}" ${v.poster ? `poster="${esc(v.poster)}"` : ''} src="${esc(v.mp4)}"></video>`;
     else media = `<div class="w-full h-full flex flex-col items-center justify-center gap-3 bg-[#EDE4FF] text-center p-4"><span class="w-14 h-14 rounded-full bg-[#111624] text-white flex items-center justify-center"><svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><p class="text-sm font-bold">Video testimonial</p><p class="text-xs text-gray-600">Coming soon</p></div>`;
-    const a = v.portrait ? 0.5625 : 1.7778;
-    return `<figure style="--a:${a}" class="snap-start shrink-0 ${v.portrait ? 'w-[58%] sm:w-[34%]' : 'w-[88%] sm:w-[60%]'} lg:w-auto lg:[flex:var(--a)_1_calc(var(--a)*300px)] rounded-3xl overflow-hidden bg-white border border-[#EAE8E3]"><div class="${v.portrait ? 'aspect-[9/16]' : 'aspect-video'} bg-black">${media}</div></figure>`;
+    const bg = v.poster ? `<div aria-hidden="true" class="absolute inset-0 bg-cover bg-center scale-125 blur-2xl opacity-70" style="background-image:url('${esc(v.poster)}')"></div>` : '';
+    return `<figure class="snap-start shrink-0 w-[80%] sm:w-[46%] lg:w-auto rounded-3xl overflow-hidden bg-[#111624] border border-[#EAE8E3]"><div class="relative aspect-square flex items-center justify-center">${bg}<div class="relative ${fit} bg-black">${media}</div></div></figure>`;
   }).join('');
 }
 
